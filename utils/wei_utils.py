@@ -186,6 +186,24 @@ def get_agent_config(model_type):
             'model_platform': ModelPlatformType.OPENROUTER,
             'model_config': OpenRouterConfig().as_dict(),
         }
+    elif model_type == 'forge' or model_type.startswith('forge/'):
+        forge_api_key = os.getenv('FORGE_API_KEY')
+        forge_base_url = os.getenv('FORGE_BASE_URL')
+        forge_model = os.getenv('FORGE_MODEL')
+        if forge_api_key:
+            os.environ.setdefault('OPENAI_COMPATIBILIY_API_KEY', forge_api_key)
+        if forge_base_url:
+            os.environ.setdefault('OPENAI_COMPATIBILIY_API_BASE_URL', forge_base_url)
+
+        model_name = model_type
+        if model_type == 'forge' and forge_model:
+            model_name = forge_model
+
+        agent_config = {
+            'model_type': model_name,
+            'model_platform': ModelPlatformType.OPENAI_COMPATIBLE_MODEL,
+            'model_config': ChatGPTConfig().as_dict(),
+        }
     else:
         agent_config = {
             'model_type': model_type,

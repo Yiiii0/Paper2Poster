@@ -76,6 +76,18 @@ Create a `.env` file in the project root and add your OpenAI API key:
 OPENAI_API_KEY=<your_openai_api_key>
 ```
 
+**Forge (OpenAI-Compatible)**
+
+Set Forge credentials and base URL (include the `/v1` suffix), then choose a model name:
+
+```bash
+FORGE_API_KEY=<your_forge_api_key>
+FORGE_BASE_URL=https://<forge-host>/v1
+FORGE_MODEL=<provider/model-name>  # optional if you pass forge/<provider/model-name>
+```
+
+Use `--model_name_t forge` (or `--model_name_t forge/<provider/model-name>`) to enable Forge.
+
 **Optional: Google Search API (for logo search)**
 
 To use Google Custom Search for more reliable logo search, add these to your `.env` file:
